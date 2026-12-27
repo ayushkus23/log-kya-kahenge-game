@@ -1,0 +1,707 @@
+/* Phase 02: Maximum Chaos — chunky voxel Indian aesthetic module */
+
+.room-actions {
+  align-items: stretch;
+}
+
+.snack-counter {
+  align-self: stretch;
+  min-width: 74px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #242c1eee;
+  color: #ffebad;
+  border: 2px solid #bcab67;
+  border-bottom: 5px solid #111910;
+  padding: 4px 10px;
+  line-height: 1.15;
+  box-shadow: 3px 3px #1118;
+}
+
+.snack-counter span {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.snack-counter strong {
+  font-size: 20px;
+  color: #ffd86b;
+}
+
+.snack-counter.got-snack {
+  animation: walletPop 0.7s ease;
+}
+
+/* Living room non-obstructive chaos dock */
+.chaos-dock {
+  align-self: flex-start;
+  margin-top: 10px;
+  margin-bottom: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.chaos-dock button {
+  pointer-events: auto;
+}
+
+.do-not-press {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 11px 18px;
+  background: linear-gradient(180deg, #ea3d36 0%, #ad1f1b 100%);
+  color: #fff8de;
+  border: 3px solid #ffd883;
+  border-bottom: 7px solid #59110e;
+  box-shadow: 0 0 20px rgba(255, 76, 56, 0.75), 4px 4px 0 #140b0a;
+  text-align: left;
+  animation: doNotPressGlow 1.5s ease-in-out infinite alternate;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.do-not-press strong {
+  font-family: Impact, "Arial Black", system-ui, sans-serif;
+  font-size: clamp(19px, 2.3vw, 29px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-shadow: 2px 2px #520d0a;
+}
+
+.do-not-press small {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffe399;
+}
+
+.do-not-press:hover,
+.do-not-press:focus-visible {
+  filter: brightness(1.1);
+  transform: translateY(-1px) scale(1.02);
+  outline: 3px solid #ffdd59;
+  outline-offset: 3px;
+}
+
+.do-not-press:active {
+  transform: translateY(4px);
+  border-bottom-width: 3px;
+}
+
+@keyframes doNotPressGlow {
+  from {
+    box-shadow: 0 0 14px rgba(255, 72, 56, 0.58), 4px 4px 0 #140b0a;
+  }
+  to {
+    box-shadow: 0 0 28px rgba(255, 200, 87, 0.85), 0 0 42px rgba(238, 45, 36, 0.7), 4px 4px 0 #140b0a;
+  }
+}
+
+.chaos-mini-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chaos-chip {
+  background: #273223eb;
+  color: #fff3d2;
+  border: 2px solid #c6b77f;
+  border-bottom: 4px solid #121a11;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 2px 2px 0 #10160f;
+}
+
+.chaos-chip:hover,
+.chaos-chip:focus-visible {
+  background: #3d4f36;
+  border-color: #ffe189;
+  outline: 2px solid #ffdd59;
+  outline-offset: 2px;
+}
+
+.chaos-chip:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.chaos-chip.captcha-hot {
+  background: #7c3029;
+  border-color: #ffd388;
+  color: #fff8e2;
+  animation: walletPop 0.6s ease;
+}
+
+/* Dramatic overreaction FX */
+#living.chaos-shake {
+  animation: chaosScreenShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+#living.chaos-zoom .world {
+  animation: chaosDramaticZoom 0.95s ease-out both;
+}
+
+#living.chaos-glitch .world {
+  animation: chaosGlitchFlash 0.55s steps(2) 2;
+}
+
+@keyframes chaosScreenShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  12% { transform: translate(-10px, 6px) rotate(-0.8deg); }
+  25% { transform: translate(11px, -7px) rotate(0.9deg); }
+  37% { transform: translate(-9px, -5px) rotate(-0.7deg); }
+  50% { transform: translate(8px, 6px) rotate(0.6deg); }
+  62% { transform: translate(-6px, 4px) rotate(-0.4deg); }
+  75% { transform: translate(5px, -3px) rotate(0.3deg); }
+  88% { transform: translate(-3px, 2px) rotate(-0.2deg); }
+}
+
+@keyframes chaosDramaticZoom {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  22% { transform: translate(-50%, -50%) scale(1.16) rotate(-0.5deg); }
+  45% { transform: translate(-50%, -50%) scale(1.06) rotate(0.4deg); }
+  70% { transform: translate(-50%, -50%) scale(1.22) rotate(-0.3deg); }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+}
+
+@keyframes chaosGlitchFlash {
+  0%, 100% { filter: none; }
+  33% { filter: contrast(1.4) saturate(0.25) brightness(1.15); }
+  66% { filter: hue-rotate(-25deg) contrast(1.25); }
+}
+
+.chaos-siren-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  box-shadow: inset 0 0 90px rgba(235, 42, 34, 0.85), inset 0 0 28px rgba(255, 210, 88, 0.65);
+}
+
+#living.chaos-panic .chaos-siren-overlay {
+  opacity: 1;
+  animation: chaosSirenPulse 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes chaosSirenPulse {
+  from {
+    box-shadow: inset 0 0 65px rgba(220, 38, 38, 0.55), inset 0 0 18px rgba(255, 200, 72, 0.35);
+  }
+  to {
+    box-shadow: inset 0 0 120px rgba(255, 52, 42, 0.92), inset 0 0 36px rgba(255, 224, 102, 0.8);
+  }
+}
+
+/* Emergency Panic Alert Banner */
+.chaos-alert-banner {
+  position: fixed;
+  top: clamp(74px, 11vh, 118px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 24px));
+  z-index: 34;
+  background: #2c1616f7;
+  color: #fff6db;
+  border: 3px solid #ffd575;
+  border-bottom: 6px solid #6b1a17;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.68), 0 0 0 3px #9c2520;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  animation: warningPop 0.35s ease;
+}
+
+.chaos-alert-banner[hidden] {
+  display: none !important;
+}
+
+.chaos-panic-thumb {
+  width: 72px;
+  height: 72px;
+  border: 2px solid #ffd884;
+  box-shadow: 2px 3px #120808;
+  background: #1d1010 center/cover no-repeat;
+  flex-shrink: 0;
+}
+
+.chaos-alert-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.chaos-alert-tag {
+  background: #c92d27;
+  color: #fff7dd;
+  border: 1px solid #ffd485;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  padding: 3px 7px;
+}
+
+.chaos-alert-title {
+  margin: 6px 0 4px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(19px, 2.5vw, 27px);
+  color: #ffde6b;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+}
+
+.chaos-alert-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #ffe8cd;
+  line-height: 1.35;
+}
+
+.chaos-alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chaos-alert-actions .control {
+  font-size: 12px;
+  padding: 7px 11px;
+}
+
+.chaos-alert-actions .captcha-launch {
+  background: #8d4329;
+  border-color: #ffd98d;
+  color: #fff9e3;
+}
+
+/* Shared Chaos Modal Backdrop & Cards (CAPTCHA + Family Lecture) */
+.chaos-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(12, 18, 12, 0.78);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.chaos-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.chaos-card {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: #253021;
+  color: #fff5db;
+  border: 3px solid #e3cf8e;
+  border-bottom: 7px solid #121810;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
+  padding: clamp(14px, 2.5vw, 24px);
+  animation: warningPop 0.25s ease;
+}
+
+.chaos-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chaos-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  background: #9f352f;
+  color: #fff6dc;
+  border: 1px solid #ffd58c;
+  padding: 3px 8px;
+}
+
+.chaos-close-x {
+  background: #364331;
+  color: #fff3d2;
+  border: 2px solid #c9ba83;
+  border-bottom: 4px solid #131a12;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.chaos-close-x:hover,
+.chaos-close-x:focus-visible {
+  background: #53664b;
+  outline: 2px solid #ffdd59;
+  outline-offset: 2px;
+}
+
+.chaos-card h2 {
+  margin: 10px 0 6px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(23px, 3vw, 32px);
+  color: #f8d86b;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.06;
+}
+
+.chaos-card-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #d7dfbc;
+  line-height: 1.4;
+}
+
+.captcha-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.captcha-option {
+  border: 2px solid #c9d295;
+  border-bottom: 5px solid #2b3d24;
+  background: #465b3c;
+  color: #fffce6;
+  padding: 11px 13px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  box-shadow: 2px 3px #111810;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.captcha-option:hover,
+.captcha-option:focus-visible {
+  background: #6c8749;
+  border-color: #fff0a8;
+  outline: 2px solid #ffdd59;
+  outline-offset: 2px;
+}
+
+.captcha-option:active {
+  transform: translateY(2px);
+  border-bottom-width: 3px;
+}
+
+.captcha-feedback {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 2px solid #f0b59c;
+  background: #652522;
+  color: #fff6e0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.captcha-feedback[hidden] {
+  display: none !important;
+}
+
+.captcha-feedback.verified {
+  background: #355427;
+  border-color: #d4f08d;
+  color: #f4ffdc;
+}
+
+.captcha-feedback.shake {
+  animation: chaosScreenShake 0.4s ease;
+}
+
+.chaos-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.chaos-card-footer .control {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+
+.chaos-mini-status {
+  font-size: 11px;
+  color: #cedba7;
+}
+
+/* Reverse Logic Family Lecture Popup */
+.lecture-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  background: #1b2419;
+  border: 2px solid #7e8a5c;
+  padding: 10px 12px;
+}
+
+.lecture-avatar {
+  width: 56px;
+  height: 56px;
+  border: 2px solid #e1ce8f;
+  background: url(town-reactions.png) 0 0 / 300% 200% no-repeat;
+  flex-shrink: 0;
+}
+
+.lecture-count-pill {
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffde7a;
+  letter-spacing: 0.06em;
+}
+
+.lecture-quote {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff6dc;
+  line-height: 1.35;
+}
+
+.lecture-celebration {
+  position: relative;
+  overflow: hidden;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #4b6e2c 0%, #2f4b23 100%);
+  border: 3px solid #ffe887;
+  box-shadow: 0 4px #182711;
+  color: #fffce4;
+  animation: warningPop 0.3s ease;
+}
+
+.lecture-celebration[hidden] {
+  display: none !important;
+}
+
+.lecture-celebration strong {
+  display: block;
+  font-size: 15px;
+  color: #ffe77a;
+  margin-bottom: 4px;
+}
+
+.lecture-celebration small {
+  display: block;
+  font-size: 12px;
+  color: #e6f5c7;
+}
+
+.lecture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.lecture-listen-btn {
+  background: #6c883d;
+  border-color: #dfea9f;
+  border-bottom-color: #364c23;
+  color: #fffbe6;
+}
+
+.lecture-cancel-btn {
+  background: #8a3b34;
+  border-color: #f0b9a3;
+  border-bottom-color: #4f1d19;
+  color: #fff5e2;
+  margin-left: auto;
+}
+
+.chaos-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.chaos-confetti i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: -8px;
+  animation: chaosConfettiFall 1.3s linear forwards;
+}
+
+@keyframes chaosConfettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(130px) rotate(320deg); opacity: 0; }
+}
+
+/* Bhopal Inside Jokes Notification Stack */
+.bhopal-toasts {
+  position: fixed;
+  top: clamp(78px, 12vh, 114px);
+  right: clamp(12px, 3vw, 36px);
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(350px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+.bhopal-toast {
+  pointer-events: auto;
+  background: #1d291cf2;
+  color: #fff7de;
+  border: 2px solid #f2cf6c;
+  border-left: 6px solid #e6a93b;
+  border-bottom: 5px solid #0d140c;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
+  padding: 10px 12px;
+  animation: bhopalToastIn 0.3s cubic-bezier(0.16, 0.9, 0.3, 1) both;
+}
+
+.bhopal-toast.leaving {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.bhopal-toast-tag {
+  display: block;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #f4d26a;
+  margin-bottom: 3px;
+}
+
+.bhopal-toast p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@keyframes bhopalToastIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Mobile & narrow aspect adjustments */
+@media (max-aspect-ratio: 5/4) {
+  .room-actions {
+    max-width: 68%;
+    gap: 5px;
+  }
+
+  .snack-counter {
+    min-width: 56px;
+    padding: 3px 6px;
+  }
+
+  .snack-counter span {
+    font-size: 8px;
+  }
+
+  .snack-counter strong {
+    font-size: 15px;
+  }
+
+  .chaos-dock {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  .do-not-press {
+    padding: 7px 12px;
+    border-bottom-width: 5px;
+  }
+
+  .do-not-press strong {
+    font-size: 15px;
+  }
+
+  .do-not-press small {
+    font-size: 8px;
+  }
+
+  .chaos-chip {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+
+  .chaos-alert-banner {
+    grid-template-columns: auto minmax(0, 1fr);
+    top: 72px;
+    padding: 10px 11px;
+  }
+
+  .chaos-panic-thumb {
+    width: 52px;
+    height: 52px;
+  }
+
+  .bhopal-toasts {
+    top: 66px;
+    right: 10px;
+  }
+}
+
+@media (max-height: 640px) and (min-aspect-ratio: 5/4) {
+  .chaos-dock {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 6px;
+    gap: 8px;
+  }
+
+  .do-not-press {
+    padding: 7px 13px;
+    border-bottom-width: 5px;
+  }
+
+  .do-not-press strong {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .do-not-press,
+  .chaos-chip.captcha-hot,
+  #living.chaos-shake,
+  #living.chaos-zoom .world,
+  #living.chaos-glitch .world,
+  #living.chaos-panic .chaos-siren-overlay,
+  .snack-counter.got-snack,
+  .bhopal-toast,
+  .chaos-confetti i {
+    animation: none !important;
+  }
+}
