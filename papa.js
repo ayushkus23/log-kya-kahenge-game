@@ -1,0 +1,16 @@
+// Fictional character's coming-out scene. No personal user data is collected.
+const papaChoices=$('papaChoices'),papaReply=$('papaReply');
+const faaah=new Audio('faaah.mp3');faaah.preload='auto';
+let papaStep='idle',papaTimer=0;
+function resetPapa(){clearTimeout(papaTimer);faaah.pause();faaah.currentTime=0;papaStep='idle';papaChoices.classList.remove('visible');papaReply.classList.remove('visible');living.classList.remove('papa-close','papa-dada','papa-mummy','closeup','talking');}
+function startPapa(){resetMummy();clearSceneTimers();stopVoice();replyPanel.classList.remove('visible');choicePanel.classList.remove('visible');$('rewardToast').hidden=true;walker.className='player papa-walk';$('loc').textContent='Papa Ji';sceneStatus.hidden=false;sceneStatus.textContent='Walking to Papa Ji…';mumAfter(()=>{walker.className='player papa-arrived';sceneStatus.hidden=true;papaChoices.classList.add('visible')},2100)}
+function showPapaChoices(){resetMummy();walker.className='player papa-arrived';$('loc').textContent='Papa Ji';sceneStatus.hidden=true;papaChoices.classList.add('visible')}
+function papaText(speaker,line,note){$('papaSpeaker').textContent=speaker;$('papaLine').textContent=line;$('papaNote').textContent=note}
+function beginPapa(){resetMummy();walker.className='player papa-arrived';papaStep='dada';papaReply.classList.add('visible');living.classList.add('closeup','papa-dada','talking');$('loc').textContent='Dada Ji';papaText('DADA JI','FAAAAH!','Dada Ji’s brain is buffering…');$('papaNext').textContent='Continue';faaah.currentTime=0;faaah.play().catch(()=>{});papaTimer=mumAfter(papaReacts,2300)}
+function papaReacts(){if(papaStep!=='dada')return;clearTimeout(papaTimer);faaah.pause();living.classList.remove('closeup','papa-dada','talking');living.classList.add('papa-close');$('loc').textContent='Papa Ji';papaStep='dad';papaText('PAPA JI','Hamari naak kat jayegi?! Ab Sharma Ji ko kya jawab dunga?','Papa is more worried about Sharma Ji than the actual conversation.');speakFamily('Hamari naak kat jayegi? Ab Sharma Ji ko kya jawab dunga?','हमारी नाक कट जाएगी? अब शर्मा जी को क्या जवाब दूंगा?','papa');papaTimer=mumAfter(mummyReactsToPapa,4900)}
+function mummyReactsToPapa(){if(papaStep!=='dad')return;clearTimeout(papaTimer);stopMummyAudio();living.classList.remove('papa-close');living.classList.add('mummy-close','papa-mummy');mumArt.className='mummy-reaction shock';$('loc').textContent='Mummy';papaStep='mummy';papaText('MUMMY','Kya bol rahe ho? Beta toh wahi hai!','Meanwhile, Papa has already started calling relatives.');speakFamily('Kya bol rahe ho? Beta toh wahi hai!','क्या बोल रहे हो? बेटा तो वही है!','mummy');$('papaNext').textContent='Watch gossip spread';papaTimer=mumAfter(startPapaGossip,4200)}
+function startPapaGossip(){if(papaStep!=='mummy')return;resetMummy();changeGossipMode('papa');startTracking()}
+$('skipMum').addEventListener('click',startPapa);$('toPapa').addEventListener('click',startPapa);$('townPapa').addEventListener('click',startPapa);
+$('papaBack').addEventListener('click',showMumChoices);$('comeOut').addEventListener('click',beginPapa);
+$('papaNext').addEventListener('click',()=>{if(papaStep==='dada')papaReacts();else if(papaStep==='dad')mummyReactsToPapa();else if(papaStep==='mummy')startPapaGossip()});
+$('papaRepeat').addEventListener('click',beginPapa);

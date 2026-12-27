@@ -1,0 +1,26 @@
+/* Shared character switching controls, kept in the existing chunky game HUD. */
+#skipDada,#toMummy,#skipMum,#toPapa,#papaBack,#mapBack,#naniBack,#townBack,#townPapa{display:none!important}
+.papa-choice-row{grid-template-columns:1fr}
+.character-nav{display:flex;align-items:center;gap:12px;background:#263023f5;border:2px solid #c6ba84;border-bottom:5px solid #111b11;padding:8px 12px;pointer-events:auto;box-shadow:0 4px #10190e}
+.character-nav-label{color:#eed18b;font-weight:900;letter-spacing:.07em;font-size:13px;white-space:nowrap}
+.character-nav-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:1;min-width:0}
+.character-nav .relative-button{white-space:nowrap;font-size:14px;padding:9px 10px;text-align:center;background:#374633;border-color:#a8b581;border-bottom-color:#141d14;color:#fff4d2;min-width:0}
+.character-nav .relative-button[aria-pressed="true"]{background:#8da84e;border-color:#dfeba2;border-bottom-color:#4c612d;color:#17200f}
+.character-nav .relative-button:hover,.character-nav .relative-button:focus-visible{background:#b6cd77;color:#1b2712;outline:2px solid #ffdd8a;outline-offset:1px}
+.room-bottom>.character-nav{width:100%}
+.map-footer .character-nav{padding:4px 6px;box-shadow:none;border:0;background:transparent;flex:0 1 auto}
+.map-footer .character-nav-label{display:none}
+.nani-dialogue .character-nav{margin-top:8px;padding:4px;border:0;box-shadow:none;background:transparent}
+.nani-dialogue .character-nav-label{display:none}
+#mapScene.split .map-footer .character-nav{display:none}
+.nani-dialogue .relative-button,.map-footer .relative-button,.end-actions .relative-button{font-size:12px;padding:8px 9px}
+.town-end-footer .end-actions{align-items:center;justify-content:flex-end}
+.end-actions .character-nav{padding:0;border:0;box-shadow:none;background:transparent}
+.end-actions .character-nav-label{display:none}
+.player.nav-walk{animation:relativeWalk var(--walk-time,1800ms) linear forwards}
+.player.nav-walk .sprite{transform:scaleX(var(--walk-direction,1));animation:relativeSteps .65s steps(3) infinite,relativeBob .33s ease-in-out infinite alternate}
+@keyframes relativeWalk{from{left:var(--from-x);top:var(--from-y);width:var(--from-w);height:var(--from-h)}to{left:var(--to-x);top:var(--to-y);width:var(--to-w);height:var(--to-h)}}
+@keyframes relativeSteps{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes relativeBob{from{transform:scaleX(var(--walk-direction,1)) translateY(0)}to{transform:scaleX(var(--walk-direction,1)) translateY(-6px)}}
+@media(max-aspect-ratio:5/4){.character-nav{padding:6px;gap:7px}.character-nav-label{font-size:10px}.character-nav-buttons{gap:5px}.character-nav .relative-button{font-size:11px;padding:7px 4px}.map-footer .character-nav{width:100%;flex:1 1 100%}.end-actions{justify-content:flex-start!important}.nani-dialogue .character-nav{margin-top:4px}.nani-dialogue .relative-button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.player.nav-walk{animation-duration:.01s}.player.nav-walk .sprite{animation:none}}
